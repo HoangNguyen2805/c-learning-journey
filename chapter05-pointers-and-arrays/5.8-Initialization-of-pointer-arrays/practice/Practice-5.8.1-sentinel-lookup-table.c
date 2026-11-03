@@ -117,3 +117,46 @@ int main()
 }
 
 // SECTION 2 — my_strcmp(s, t)
+int   my_strcmp(char *s, char *t){
+    while((*s == *t) && (*s != '\0')){
+        s++;
+        t++;
+    }
+    return *s - *t;
+}
+
+// SECTION 3 — table_len(tab)
+// Why char **tab (two stars)?
+// Each * = one level of "pointing to"
+//
+//   tab ──> [slot] ──> "CA"
+//   char**   char*      char
+//
+// char    = a letter, 'C'
+// char *  = points to a letter (each slot of abbr)
+// char ** = points to a SLOT, which points to a letter (tab)
+//
+// tab    → a slot
+// *tab   → what's in the slot = address of "CA"
+// **tab  → the letter 'C'
+//
+// Two arrows from tab to a letter = two stars
+int   table_len(char **tab){
+    char **p = tab;
+    int count = 0;
+    while(*p != NULL){
+        p++;
+        count++;
+    }
+    return count;
+}
+
+// SECTION 4 — state_name(code) , code is user input
+char *state_name(char *code){
+    for(int i = 0; abbr[i] != NULL; i++){
+        if ((my_strcmp(code, abbr[i])) == 0){
+        return full[i];
+        }
+    }
+    return "Unknown state";
+}
