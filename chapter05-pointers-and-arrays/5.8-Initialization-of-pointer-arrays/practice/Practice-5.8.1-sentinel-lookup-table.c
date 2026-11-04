@@ -113,6 +113,51 @@ char *state_name(char *code);
 int main()
 {
     // Student writes code here
+    // SECTION 5 — main
+    
+    int choice;
+    char buf[3]; // user input store here
+    int i = 0; // use for case 2
+
+    while(choice != 3){
+        printf("\nOption 1: Look up a state\n"
+               "Option 2: Show all states\n"
+               "Option 3: Quit\n"
+               "Your choice: ");
+        // scanf("%d", &choice); // this will loop if user input is a letter not number, fix below:
+                if (scanf("%d", &choice) != 1) {   // scanf refused (not a number)
+            while (getchar() != '\n');      // throw away the junk up to Enter
+            choice = 0;                    // make switch go to default
+        // When you type a letter, scanf can’t use it, so it stays stuck. 
+        // The getchar loop throws the stuck letters away so the program can ask again.
+        }
+
+        switch(choice){
+            case 1:
+                printf("Your state: ");
+                scanf("%2s", buf);
+                printf("You're in: %s\n", state_name(buf));
+                break;
+
+            case 2:
+                i = 0;
+                while(abbr[i] != NULL){
+                    printf("%s - %s\n", abbr[i] , full[i]);
+                    i++;
+                }
+                break;
+
+            case 3: // the while loop consition already set case 3 = return 0 so we can add some thing to it since they ask for listing the table or total of state and say goodbye!
+                printf("There are %d states in America.\n", table_len(abbr));
+                printf("Goodbye!!!\n");
+                return 0;
+                break;
+
+            default:
+                printf("Invalid choice !!! Try again !!!\n");
+        }
+    }
+
     return 0;
 }
 
